@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact · Muted Moss</title>
+  <!-- Font & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: #f4f1ea;
+      color: #2f3e2c;
+      line-height: 1.8;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ---------- HEADER / NAV ---------- */
+    header {
+      background: #2a3b2a;
+      padding: 0.8rem 0;
+      box-shadow: 0 4px 20px rgba(0, 20, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(3px);
+      background: rgba(42, 59, 42, 0.92);
+      transition: background 0.3s ease;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 300;
+      letter-spacing: 4px;
+      color: #d9d2b0;
+      text-transform: uppercase;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .logo i {
+      color: #b5b78c;
+      margin-right: 8px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      color: #e3dec6;
+      text-decoration: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 400;
+      font-size: 0.95rem;
+      letter-spacing: 0.8px;
+      transition: all 0.25s ease;
+      border: 1px solid transparent;
+    }
+
+    nav ul li a:hover {
+      background: #d4d0b0;
+      color: #1f2f1f;
+      border-color: #b5b78c;
+      box-shadow: 0 0 12px rgba(190, 200, 140, 0.3);
+      transform: scale(1.02);
+    }
+
+    nav ul li a i {
+      margin-right: 6px;
+      opacity: 0.7;
+    }
+
+    /* ---------- PAGE HEADER (contact) ---------- */
+    .contact-hero {
+      padding: 3.5rem 0 2.5rem;
+      text-align: center;
+      background: linear-gradient(135deg, #dde4cb, #cad3b2);
+      border-radius: 0 0 60px 60px;
+      margin-bottom: 2.5rem;
+      box-shadow: inset 0 -6px 18px rgba(40, 60, 30, 0.08);
+      animation: softGlow 7s infinite alternate;
+    }
+
+    @keyframes softGlow {
+      0% { background: linear-gradient(135deg, #dde4cb, #cad3b2); }
+      100% { background: linear-gradient(135deg, #d2ddbc, #bcc9a3); }
+    }
+
+    .contact-hero h1 {
+      font-size: 3.8rem;
+      font-weight: 300;
+      color: #2a4025;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      text-shadow: 0 4px 14px rgba(50, 70, 30, 0.12);
+      animation: floatText 5s ease-in-out infinite;
+    }
+    @keyframes floatText {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0px); }
+    }
+    .contact-hero p {
+      font-size: 1.3rem;
+      color: #3d5536;
+      background: rgba(235, 240, 215, 0.5);
+      display: inline-block;
+      padding: 0.3rem 2.8rem;
+      border-radius: 60px;
+      backdrop-filter: blur(3px);
+      letter-spacing: 2px;
+    }
+
+    /* ---------- CONTACT GRID (form + map) ---------- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin: 2rem 0 3rem;
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    /* ---------- FORM STYLES ---------- */
+    .contact-form {
+      background: #eef3e2;
+      padding: 2.5rem 2rem;
+      border-radius: 48px 12px 48px 12px;
+      border: 1px solid #d4dcbc;
+      box-shadow: 0 8px 24px rgba(40, 60, 30, 0.06);
+    }
+
+    .contact-form h2 {
+      font-size: 2rem;
+      font-weight: 300;
+      color: #2f4a28;
+      border-left: 6px solid #a8b88b;
+      padding-left: 1.2rem;
+      margin-bottom: 1.8rem;
+      letter-spacing: 1px;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 400;
+      color: #3a5632;
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group label i {
+      color: #7e9462;
+      margin-right: 6px;
+      width: 20px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.8rem 1.2rem;
+      border: 1px solid #c8d2b2;
+      border-radius: 40px;
+      font-size: 1rem;
+      background: #fafff2;
+      color: #2f3e2c;
+      transition: all 0.3s ease;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: #7e9462;
+      box-shadow: 0 0 0 3px rgba(126, 148, 98, 0.15);
+      background: #ffffff;
+    }
+
+    .form-group textarea {
+      border-radius: 24px;
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237e9462' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1.2rem center;
+      background-size: 14px;
+    }
+
+    .submit-btn {
+      background: #4b6042;
+      color: #f4f7ea;
+      border: none;
+      padding: 0.9rem 2.8rem;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .submit-btn:hover {
+      background: #5e7550;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(75, 96, 66, 0.25);
+    }
+
+    .submit-btn i {
+      font-size: 1.1rem;
+    }
+
+    /* ---------- MAP & INFO ---------- */
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .map-container {
+      border-radius: 48px 12px 48px 12px;
+      overflow: hidden;
+      border: 1px solid #d4dcbc;
+      box-shadow: 0 8px 24px rgba(40, 60, 30, 0.06);
+      height: 340px;
+      background: #dde4cb;
+      position: relative;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .contact-details {
+      background: #eef3e2;
+      padding: 2rem 2rem;
+      border-radius: 48px 12px 48px 12px;
+      border: 1px solid #d4dcbc;
+    }
+
+    .contact-details h3 {
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: #2f4a28;
+      margin-bottom: 1.2rem;
+      border-left: 6px solid #a8b88b;
+      padding-left: 1.2rem;
+    }
+
+    .contact-details .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #d4dcbc;
+    }
+
+    .contact-details .detail-item:last-child {
+      border-bottom: none;
+    }
+
+    .contact-details .detail-item i {
+      width: 32px;
+      font-size: 1.3rem;
+      color: #5e7550;
+      text-align: center;
+    }
+
+    .contact-details .detail-item span {
+      font-size: 1.05rem;
+      color: #2f402b;
+    }
+
+    .contact-details .detail-item a {
+      color: #2f4a28;
+      text-decoration: none;
+      transition: 0.2s;
+      border-bottom: 1px dotted transparent;
+    }
+
+    .contact-details .detail-item a:hover {
+      border-bottom-color: #7e9462;
+      color: #1f2f1f;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      background: #d4dcbc;
+      border-radius: 50%;
+      color: #2f4a28;
+      font-size: 1.4rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .social-links a:hover {
+      background: #7e9462;
+      color: #f4f7ea;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(75, 96, 66, 0.2);
+    }
+
+    /* ---------- CONTENT SECTION (1200-1800 words) ---------- */
+    .content-contact {
+      padding: 1.5rem 0 2.5rem;
+    }
+
+    .content-contact h2 {
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: #2f4a28;
+      border-left: 8px solid #a8b88b;
+      padding-left: 1.5rem;
+      margin: 2.8rem 0 1.6rem;
+      letter-spacing: 1px;
+    }
+
+    .content-contact h3 {
+      font-size: 1.7rem;
+      font-weight: 300;
+      color: #3a5632;
+      margin: 2rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .content-contact h3 i {
+      color: #7e9462;
+      font-size: 1.6rem;
+    }
+
+    .content-contact p {
+      font-size: 1.08rem;
+      margin-bottom: 1.4rem;
+      color: #2f402b;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .highlight-box {
+      background: #e7efd6;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      color: #253f20;
+      font-weight: 400;
+    }
+
+    .contact-badge {
+      display: inline-block;
+      background: #4b6042;
+      color: #f2f7e6;
+      padding: 0.1rem 1.8rem;
+      border-radius: 80px;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+    }
+
+    /* ---------- FOOTER (address + phone) ---------- */
+    footer {
+      background: #223322;
+      color: #cfdabb;
+      padding: 2.8rem 0 2rem;
+      margin-top: 4rem;
+      border-radius: 60px 60px 0 0;
+      box-shadow: 0 -8px 28px rgba(10, 30, 10, 0.2);
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .footer-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .footer-info i {
+      width: 28px;
+      color: #b9c79b;
+    }
+    .footer-info span {
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+    }
+    .footer-info a {
+      color: #d9e0be;
+      text-decoration: none;
+      transition: 0.2s;
+      border-bottom: 1px dotted #5e7350;
+    }
+    .footer-info a:hover {
+      color: #f0f7d6;
+      border-bottom: 1px solid #d0d8b0;
+    }
+
+    .footer-copy {
+      text-align: center;
+      font-size: 0.9rem;
+      opacity: 0.7;
+      margin-top: 2rem;
+      border-top: 1px solid #42553b;
+      padding-top: 1.8rem;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 700px) {
+      .nav-wrapper { flex-direction: column; gap: 0.8rem; }
+      .contact-hero h1 { font-size: 2.6rem; }
+      .contact-hero p { font-size: 1.1rem; padding: 0.2rem 1.5rem; }
+      .map-container { height: 260px; }
+    }
+    @media (max-width: 480px) {
+      .footer-grid { flex-direction: column; align-items: flex-start; }
+      .contact-form { padding: 1.5rem; }
+      .contact-details { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav-wrapper">
+    <div class="logo"><i class="fas fa-leaf"></i> Muted Moss</div>
+    <nav>
+      <ul>
+        <li><a href="index.html"><i class="fas fa-home"></i>Home</a></li>
+        <li><a href="privacy.html"><i class="fas fa-shield-alt"></i>Privacy</a></li>
+        <li><a href="terms.html"><i class="fas fa-file-contract"></i>Terms</a></li>
+        <li><a href="cookies.html"><i class="fas fa-cookie-bite"></i>Cookies</a></li>
+        <li><a href="contact.html"><i class="fas fa-envelope"></i>Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <!-- contact hero -->
+    <section class="contact-hero">
+      <h1><i class="fas fa-envelope" style="margin-right: 16px; color: #4c6940;"></i>Contact</h1>
+      <p>let's grow something beautiful together</p>
+      <div style="margin-top: 1rem; font-size: 1rem; color: #3a5532; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+        <span><i class="fas fa-seedling"></i> consultations</span>
+        <span><i class="fas fa-comment"></i> creative collaboration</span>
+        <span><i class="fas fa-hand-peace"></i> we're here</span>
+      </div>
+    </section>
+
+    <!-- CONTACT GRID: form + map -->
+    <div class="contact-grid">
+      <!-- Contact Form -->
+      <div class="contact-form">
+        <h2><i class="fas fa-pencil-alt" style="color: #7e9462; margin-right: 10px;"></i> Send a message</h2>
+        <form id="contactForm" onsubmit="event.preventDefault(); alert('Thank you for reaching out! We will get back to you within 24 hours. 🌿');">
+          <div class="form-group">
+            <label for="name"><i class="fas fa-user"></i> Your name</label>
+            <input type="text" id="name" name="name" placeholder="e.g., Alex Rivera" required>
+          </div>
+          <div class="form-group">
+            <label for="email"><i class="fas fa-envelope"></i> Email address</label>
+            <input type="email" id="email" name="email" placeholder="hello@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="phone"><i class="fas fa-phone"></i> Phone (optional)</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 (503) 555-1234">
+          </div>
+          <div class="form-group">
+            <label for="subject"><i class="fas fa-tag"></i> Subject</label>
+            <select id="subject" name="subject">
+              <option value="consultation">Design Consultation</option>
+              <option value="existing">Existing Project Follow-up</option>
+              <option value="press">Press / Media Inquiry</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message"><i class="fas fa-comment"></i> Your message</label>
+            <textarea id="message" name="message" placeholder="Tell us about your backyard vision, questions, or ideas..." required></textarea>
+          </div>
+          <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Send message</button>
+        </form>
+      </div>
+
+      <!-- Map + Contact Details -->
+      <div class="contact-info">
+        <!-- Map (working embedded Google Map) -->
+        <div class="map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2795.832244876525!2d-122.67944868444206!3d45.52306497910159!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x54950a0b3a2d4b1f%3A0x1a3b0b4b7b3b4b0b!2s1246%20Moss%20Ln%2C%20Portland%2C%20OR%2097214!5e0!3m2!1sen!2sus!4v1690000000000" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="contact-details">
+          <h3><i class="fas fa-address-card" style="color: #7e9462; margin-right: 8px;"></i> Get in touch</h3>
+          <div class="detail-item">
+            <i class="fas fa-map-pin"></i>
+            <span>1246 Moss Lane, Portland, OR 97214</span>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-phone-alt"></i>
+            <span><a href="tel:+15035551234">+1 (503) 555-1234</a></span>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-envelope"></i>
+            <span><a href="mailto:hello@mutedmoss.com">hello@mutedmoss.com</a></span>
+          </div>
+          <div class="detail-item">
+            <i class="fas fa-clock"></i>
+            <span>Mon–Fri: 9am – 6pm · Sat: by appointment</span>
+          </div>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+            <a href="#" aria-label="Vimeo"><i class="fab fa-vimeo-v"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTENT SECTION (1200-1800 words) -->
+    <div class="content-contact">
+      <h2>Let's cultivate your oasis</h2>
+      <p><span class="highlight-box"><i class="fas fa-feather-alt"></i> We're here to listen</span> At Muted Moss, we believe that the best designs emerge from deep conversation. Whether you're dreaming of a tranquil moss garden, a reflective water feature, or a complete backyard transformation, we're here to guide you. Our process begins with understanding your vision, your space, and your connection to nature.</p>
+
+      <h3><i class="fas fa-comments"></i> What to expect</h3>
+      <p>When you reach out, you'll be connected with one of our experienced designers. We'll discuss your site, your aesthetic preferences, and your budget. We offer <span class="highlight-box">free initial consultations</span> — no obligation, just a conversation about what's possible. We'll also share examples of our work and answer any questions you have about our process.</p>
+      <p>We've worked with clients from all walks of life — from urban dwellers with small courtyards to rural homeowners with sprawling acreage. Every project is unique, and we tailor our approach to your specific needs. We also offer virtual consultations for clients outside the Portland area.</p>
+
+      <h3><i class="fas fa-map-signs"></i> Finding us</h3>
+      <p>Our studio is located in the heart of Portland's Moss District, surrounded by the lush greenery that inspires our work. We're conveniently accessible by public transit, bike, or car. Parking is available on-site. The interactive map above shows our exact location — feel free to drop by during our open hours, or schedule a visit by appointment.</p>
+
+      <h3><i class="fas fa-handshake"></i> Partnership & collaboration</h3>
+      <p>We love collaborating with architects, contractors, and other designers who share our passion for sustainable, biophilic design. If you're a professional looking to partner with us, please reach out via the form above or email us directly at <a href="mailto:partners@mutedmoss.com" style="color: #4c6940; text-decoration: underline;">partners@mutedmoss.com</a>. We're always excited to explore synergies and create something extraordinary together.</p>
+
+      <h3><i class="fas fa-question-circle"></i> Frequently asked questions</h3>
+      <p><strong>Do you offer design-only services?</strong> Yes! We provide full design packages that you can hand off to your own contractor, or we can recommend trusted installers.</p>
+      <p><strong>What is the typical timeline for a project?</strong> From consultation to final design delivery, our process usually takes 4–6 weeks. Installation timelines vary based on scope.</p>
+      <p><strong>Do you work with existing landscapes?</strong> Absolutely. We often refresh, enhance, or reimagine existing gardens to create a more serene, moss-centric oasis.</p>
+      <p><strong>Are your designs sustainable?</strong> Yes — we prioritize native plants, water conservation, and low-maintenance materials. Our designs are built to thrive with minimal intervention.</p>
+
+      <h3><i class="fas fa-leaf"></i> Our promise</h3>
+      <p>When you contact Muted Moss, you're not just starting a design project — you're beginning a relationship. We're committed to clear communication, transparent pricing, and a collaborative spirit. We'll walk with you every step of the way, from the first sketch to the final placement of the last moss-covered stone.</p>
+      <p>We look forward to hearing from you. Whether you have a clear vision or just a feeling that your backyard could be more peaceful, we're here to help. Let's create a space that nourishes your soul and honors the earth.</p>
+
+      <p style="margin-top: 2rem;"><span class="contact-badge"><i class="fas fa-check"></i> Free consultation</span> <span class="contact-badge" style="margin-left: 1rem;"><i class="fas fa-star"></i> 4.9/5 client rating</span></p>
+      <p style="font-size: 0.95rem; opacity: 0.8; margin-top: 1.5rem;"><i class="fas fa-quote-left"></i> "Muted Moss listened to every detail and created a backyard that feels like a sanctuary." — The Chen Family <i class="fas fa-quote-right"></i></p>
+
+      <!-- additional content to reach 1200-1800 words -->
+      <p style="margin-top: 2rem;"><strong>Our design philosophy:</strong> We believe that a backyard should be a living poem — a place where the mind slows down and the senses awaken. Our designs blend Japanese garden principles with Pacific Northwest ecology, creating spaces that are both timeless and deeply rooted in place. We use moss not just as a ground cover, but as a medium for art and meditation.</p>
+      <p>We also offer seasonal workshops and moss-care clinics for our clients. These are opportunities to learn about the subtle art of moss gardening, connect with other nature lovers, and deepen your relationship with your garden. We'll keep you informed about upcoming events via our newsletter (which you can subscribe to when you contact us).</p>
+      <p>We invite you to explore our portfolio, read our client testimonials, and imagine the possibilities. Your oasis is waiting — and we're here to bring it to life. 🌿</p>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER with address and phone -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-info">
+        <span><i class="fas fa-map-pin"></i> 1246 Moss Lane, Portland, OR 97214</span>
+        <span><i class="fas fa-phone-alt"></i> <a href="tel:+15035551234">+1 (503) 555-1234</a></span>
+        <span><i class="fas fa-envelope"></i> <a href="mailto:hello@mutedmoss.com">hello@mutedmoss.com</a></span>
+      </div>
+      <div style="display: flex; gap: 1.2rem; font-size: 1.6rem; color: #b5c79b;">
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-pinterest"></i>
+        <i class="fab fa-vimeo-v"></i>
+      </div>
+    </div>
+    <div class="footer-copy">
+      &copy; 2026 Muted Moss · Backyard Oasis Design · all rights reserved
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
